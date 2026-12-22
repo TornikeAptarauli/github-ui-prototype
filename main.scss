@@ -1,0 +1,12 @@
+@use "tokens";
+
+.card {
+  @include tokens.card;
+  border: 1px solid tokens.$brand;
+  &:hover {
+    box-shadow: 0 4px 12px #0003;
+  }
+  .title {
+    font-weight: 700;
+  }
+}
