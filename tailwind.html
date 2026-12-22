@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: #0f766e;
+        --radius-card: 1.25rem;
+        --animate-pulse-slow: pulse-slow 2s ease-in-out infinite;
+      }
+      /* <!-- გვერდის განლაგება, დაშორებები, ფერები, ბარათების სტილები და ღილაკების მდგომარეობები გადავიტანე Tailwind-ის კლასებზე. ჩვეულებრივ CSS-ში დავტოვე მხოლოდ @keyframes ანიმაცია და თემის ცვლადები, რადგან რთული ანიმაციებისა და საკუთარი დიზაინ-ტოკენების აღწერა სტანდარტულ CSS-ში ბევრად უფრო ადვილი და წაკითხვადია -->
+ */
+      /*ფოკუს ვიყენებთ იმიტომ რომ სქრინ-რიდერებით მოსარგებლე მომხმარებლებმა ვიზუარურად დაინახონ თუ რომელ ელემენტი აქვთ მონიშნული, ასევე შეგვიძლია ფოკუსის სტილის შეცვლა */
+      @keyframes pulse-slow {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.08);
+          opacity: 0.75;
+        }
+      }
+    </style>
+  </head>
+  <body class="p-6">
+    <nav flex flex-col bg-red-500 rounded-lg>
+      <ul
+        class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gray-500 rounded-lg font-medium gap-3 md:gap-6"
+      >
+        <li class="w-fit">
+          <a href="" class="hover:text-teal-700">მთავარი</a>
+        </li>
+        <li class="w-fit">
+          <a href="" class="hover:text-teal-700">კურსები</a>
+        </li>
+        <li class="w-fit">
+          <a href="" class="hover:text-teal-700">კონტაქტი</a>
+        </li>
+      </ul>
+    </nav>
+    <span class="animate-pulse-slow inline-block">1111</span>
+
+    <h1 class="hidden md:block text-3xl font-bold mb-6">მთავარი სათაური</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        class="group p-6 border rounded-xl rounded-card hover:border-brand shadow-md"
+      >
+        <h2 class="text-xl font-semibold mb-2 group-hover:text-brand">
+          სათაური
+        </h2>
+        <p class="text-gray-600 mb-4">მოკლე წინადადება</p>
+        <button
+          class="bg-teal-700 text-white px-4 py-2 rounded-lg group-hover:bg-teal-800 cursor-pointer focus:ring-4 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          არჩევა
+        </button>
+      </div>
+
+      <div
+        class="group p-6 border rounded-xl rounded-card hover:border-brand shadow-md"
+      >
+        <h2 class="text-xl font-semibold mb-2 group-hover:text-brand">
+          სათაური
+        </h2>
+        <p class="text-gray-600 mb-4">მოკლე წინადადება</p>
+        <button
+          class="bg-teal-700 text-white px-4 py-2 rounded-lg group-hover:bg-teal-800 cursor-pointer focus:ring-4 disabled:opacity-50 focus:ring-blue-400 disabled:cursor-not-allowed"
+        >
+          არჩევა
+        </button>
+      </div>
+
+      <div
+        class="group p-6 border rounded-xl rounded-card hover:border-brand shadow-md"
+      >
+        <h2 class="text-xl font-semibold mb-2 group-hover:text-brand">
+          სათაური
+        </h2>
+        <p class="text-gray-600 mb-4">მოკლე წინადადება</p>
+        <button
+          class="bg-teal-700 text-white px-4 py-2 rounded-lg group-hover:bg-teal-800 cursor-pointer focus:ring-4 disabled:opacity-50 focus:ring-blue-400 disabled:cursor-not-allowed"
+        >
+          არჩევა
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!-- mobile-first ნიშნავს რომ სტილები თავდაპირველად პატარა ეკრანისთვის იწერება და დიდი ეკრანებისთვის ვიყენებთ md:, lg:  -->
