@@ -1,0 +1,403 @@
+:root {
+  --white-100: #ffffff;
+  --cream-200: rgb(250 235 215);
+  --gray-50: #f6f7fb;
+  --gray-900: #171a33;
+  --grey-500: rgb(110, 110, 110);
+  --blue-600: rgb(60, 73, 255);
+  --orange-500: orange;
+  --brown-800: rgb(95, 50, 50);
+
+  --color-primary: var(--cream-200);
+  --color-main: var(--brown-800);
+  --color-secondary: var(--grey-500);
+  --color-colorful: var(--blue-600);
+  --color-cards: var(--orange-500);
+
+  --color-text: rgb(0, 0, 0);
+
+  --color-border: rgb(56, 41, 1);
+
+  --space: 5px;
+
+  --radius: 8px;
+
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+
+  --font-size-base: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--gray-900);
+    --color-text: var(--gray-50);
+  }
+}
+[data-theme="dark"] {
+  --color-bg: var(--gray-900);
+  --color-text: var(--gray-50);
+}
+
+body {
+  background-color: var(--color-primary);
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "footer";
+}
+
+* {
+  box-sizing: border-box;
+}
+h1 {
+  font-size: clamp(
+    calc(var(--font-size-base) * 2),
+    calc(var(--font-size-base) * 3),
+    calc(var(--font-size-base) * 4)
+  ); /* მინიმუმი 559px , მაქსიმუმი 961 */
+  margin: 0;
+}
+h2 {
+  font-size: calc(var(--font-size-base) * 1.75);
+  text-align: center;
+}
+header {
+  grid-area: header;
+  background-color: var(--color-secondary);
+  width: 100%;
+
+  padding: calc(var(--space) * 2);
+
+  display: grid;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+header ul {
+  display: flex;
+  list-style-type: none;
+
+  color: var(--color-text);
+  font-weight: bold;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+}
+header ul li {
+  width: 15%;
+  font-size: 0.8rem;
+}
+header ul li {
+  min-height: 2.75rem;
+}
+main {
+  background-color: var(--color-main);
+  /* min-width: 90%; */
+  grid-area: main;
+}
+aside {
+  grid-area: sidebar;
+  background-color: var(
+    --card-aside,
+    #80b7ff
+  ); /* რადგან --card-aside არ არის, მითითებულ მეორე ფერს მიიღებს  */
+
+  height: 500px;
+}
+
+.InfoSection {
+  background-color: var(--color-secondary);
+  border: 3px solid var(--color-border);
+  border-radius: 10px;
+  height: auto;
+  margin: calc(var(--space) * 1.8) 0px;
+
+  padding: clamp(calc(var(--space) * 2), 4vw, calc(var(--space) * 3));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(var(--space) * 2);
+}
+.InfoSectionLeftContainer {
+  background-color: var(--color-colorful);
+  width: 60%;
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius);
+}
+.InfoSectionRightContainer {
+  background-color: var(--color-colorful);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+}
+/* რადგან em უყურებს მშობელ ელემენტის font-size თუ არ აქვს უყურებს მის მშობელ ელემენტს და ა.შ. */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.Titlep {
+  font-weight: bold;
+  text-align: center;
+}
+.PopularCourses {
+  background-color: var(--color-secondary);
+  padding: clamp(calc(var(--space) * 2), 4vw, calc(var(--space) * 6));
+  margin: 0 auto;
+
+  width: min(100% - 2rem, 1100px);
+}
+.PopularCourses ul {
+  list-style-type: none;
+  display: grid;
+  grid-template-columns: 1fr;
+
+  gap: calc(var(--space) * 5);
+  width: 100%;
+  min-height: 700px;
+}
+.PopularCourses ul li {
+  width: 80%;
+  background-color: var(--color-cards);
+  border: 3px solid var(--color-border);
+  border-style: double;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--space) * 0.6);
+  justify-content: space-between;
+  text-decoration: none;
+}
+.PopularCourses ul li img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.WidthImg {
+}
+.GrowLi {
+  width: 100% !important;
+  --radius: 28px; /*ლოკალურად მუშაობს ეს ახალი რადიუსის ზომა var() არ ჭირდება რადგან არ კითხულობს წინასწარ დაწერილ ზომას, მხოლოდ ანახლებს მას  */
+  /* width: 100vw !important; */
+}
+
+.FAQSection {
+  background-color: var(--color-secondary);
+  padding: clamp(calc(var(--space) * 2), 4vw, calc(var(--space) * 6));
+  margin: 0.8rem 0;
+  height: auto;
+}
+a {
+  font-size: var(--font-size-base);
+  padding: 0.6em 1.2em;
+}
+footer {
+  background-color: var(--color-secondary);
+  grid-area: footer;
+}
+footer p {
+  margin: 0;
+  color: var(--white-100);
+  font-weight: bold;
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.TableSection {
+  background-color: var(--color-secondary);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  border: 1px solid var(--color-border);
+  padding: calc(var(--space) * 1.6) calc(var(--space) * 2);
+  text-align: left;
+}
+thead th {
+  background: var(--white-100);
+}
+
+.CardContainer {
+  display: grid;
+  background-color: var(--color-colorful);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  ); /*auto-fit ცარიელ ადგილს არ ტოვებს და card გაწელავს რომ შეავსოს ეს ადგილი, auto-fill ცარიელ ადგილს ტოვებს */
+  /* grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); */
+  /* grid-template-columns: 1fr 2fr 1fr; fr- ნიშნავს თავისუფალი ადგილის გადანაწილების ფარდობია ანუ 2fr 2ჯერ მეტ ადგილს დაიკავებს ვიდრე 1fr */
+  /* 200px 1fr 1fr
+    1fr 3fr 1fr; */
+  gap: 1rem;
+}
+.CardContainer div {
+  height: 100px;
+  width: 100%;
+  background-color: var(--color-colorful);
+}
+
+.card7--featuered {
+  grid-column: span 2;
+}
+.card2--Offer {
+  grid-row: span 2;
+  /* background-color: red !important; */
+}
+.Hero {
+  display: grid;
+  justify-items: center !important;
+  align-items: center !important;
+}
+
+@media (min-width: 768px) {
+  body {
+    grid-template-columns: 220px 1fr;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+  }
+
+  .PopularCourses ul {
+    grid-template-columns: 3fr 2fr;
+  }
+  header {
+    display: flex;
+  }
+  header ul {
+    flex-direction: row;
+  }
+}
+
+/* flexbox გამოვიყენე ნავიგაციისათვის რადგან მისი გადალაგება არ მიწევს და ერთ ხაზზე ადვილად ალაგებს ნივთებს, */
+/* grid გამოვიყენე გვერდის სტრუქტურისათვის რადგან ადვილია რამოდენიმე card-ის ან სტრუქტურის გადალაგება როდესაც ეკრანის ზომა იცვლება */
+
+@keyframes jump {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(25px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.card2--Offer {
+  animation-name: jump;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes Wiggle {
+  0% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(25px);
+  }
+  30% {
+    transform: translateX(10px);
+  }
+  45% {
+    transform: translateX(25px);
+  }
+  100% {
+    transform: translateX(5px);
+  }
+}
+
+.Hero {
+  animation-name: Wiggle;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier();
+  animation-iteration-count: 1;
+  animation-delay: 0.5s;
+  animation-fill-mode: forwards; /* ანიმაციის ბოლო ეტაპზე ჩერდება და უკანვე არ ბრუნდება  */
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(
+      1
+    ); /* transfrom -layout order-ს ინარჩუნებს და გარშემო ელემენტებს არ ეხება   */
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+Button:hover {
+  animation-name: pulse;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier();
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card2--Offer,
+  .Hero,
+  Button:hover {
+    animation: none;
+    transition: none;
+  }
+}
+
+input:focus-visible {
+  outline: 2px solid red;
+}
+input:valid {
+  background-color: rgb(108, 255, 243);
+}
+input:invalid {
+  background-color: red;
+}
+input:disabled,
+button:disabled {
+  opacity: 0.5s;
+  background-color: gray;
+  cursor: not-allowed;
+}
+.Alert {
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+.Success {
+  padding: 12px;
+  margin-bottom: 15px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+}
