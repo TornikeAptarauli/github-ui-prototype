@@ -13,7 +13,7 @@
 
 ## გაშვების ინსტრუქცია
 
-1. გადმოწერეთ რეპოზიტორია: `git clone https://github.com`
+1. გადმოწერეთ რეპოზიტორია: `git clone https://github.com/TornikeAptarauli/github-ui-prototype.git`
 2. გახსენით პროექტის საქაღალდე VS Code-ში.
 3. გაუშვით `index.html` (ან `tailwind.html`) პირდაპირ ბრაუზერში ან VS Code-ის **Live Server** გაფართოებით.
 
